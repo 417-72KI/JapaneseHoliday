@@ -1,0 +1,15 @@
+name: Pull Request
+on:
+  pull_request:
+    paths:
+      - .github/workflows/test.yml
+      - Package.*
+      - Sources/**/*.swift
+      - Tests/**/*.swift
+      - .github/matrix.yml
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  pr:
+    uses: 417-72KI/shared-workflows/.github/workflows/swift-package-pr.yml@main
