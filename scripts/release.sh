@@ -46,7 +46,6 @@ fi
 PACKAGE_FILE=Package@swift-6.0.swift
 
 sed -i '' -E "s/(\.package\(url: \".*${PROJECT_NAME}\.git\", from: \").*(\"\),?)/\1${TAG}\2/g" README.md
-sed -i '' -E "s/(let isCrawling = )(true|false)/\1false/" $PACKAGE_FILE
 
 COMMIT_OPTION=''
 if [ $DEBUG -ne 0 ]; then
@@ -57,10 +56,4 @@ git commit $COMMIT_OPTION -m "Bump version to ${TAG}" $PACKAGE_FILE Makefile REA
 if [ $DEBUG -eq 0 ]; then
     git push origin main
     gh release create ${TAG} --target main --title ${TAG} --generate-notes
-fi
-
-sed -i '' -E "s/(let isCrawling = )(true|false)/\1true/" $PACKAGE_FILE
-git commit $COMMIT_OPTION -m 'switch back to develop mode' $PACKAGE_FILE
-if [ $DEBUG -eq 0 ]; then
-    git push origin main
 fi
