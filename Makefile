@@ -4,16 +4,16 @@ ver = 1.2.1
 .PHONY: test release crawl
 
 test:
-	swift test
+	CRAWLING=1 swift test
 
 release:
 	scripts/release.sh ${ver}
 
 crawl:
-	swift run
+ 	CRAWLING=1 swift run
 
 lint:
-	swift package swiftlint --quiet | grep -v '^warning: ' || [ $$? == 1 ]
+	CRAWLING=1 swift package swiftlint --quiet | grep -v '^warning: ' || [ $$? == 1 ]
 
 format:
-	swift package swiftlint --quiet --fix | grep -v '^warning: ' || [ $$? == 1 ]
+	CRAWLING=1 swift package swiftlint --quiet --fix | grep -v '^warning: ' || [ $$? == 1 ]

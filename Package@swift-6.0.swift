@@ -3,7 +3,11 @@
 
 import PackageDescription
 
-let isCrawling = true
+let isCrawling = if let isCrawling = Context.environment["CRAWLING"] {
+    ["1", "true", "yes"].contains(isCrawling.lowercased())
+} else {
+    false
+}
 
 let isApplePlatform: Bool = {
     #if os(macOS) || os(iOS) || os(watchOS) || os(tvOS)
@@ -47,14 +51,14 @@ if isCrawling {
         contentsOf: [
             .executableTarget(
                 name: "HolidayCrawler",
-                dependencies: ["HolidayCrawlerCore"]
+                dependencies: ["HolidayCrawlerCore"],
             ),
             .target(
                 name: "HolidayCrawlerCore",
                 dependencies: [
                     "Common",
                     .product(name: "SwiftSyntax", package: "swift-syntax"),
-                               .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
+                    .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
                     .product(name: "SwiftParser", package: "swift-syntax"),
                 ]
             ),

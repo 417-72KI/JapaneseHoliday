@@ -7,6 +7,9 @@ import FoundationNetworking
 import Common
 import HolidayCrawlerCore
 
+#if os(iOS) || os(tvOS) || os(watchOS)
+fatalError("This script is intended to be run on macOS or Linux.")
+#else
 let url = URL(string: "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv")!
 let data = try Data(contentsOf: url)
 
@@ -53,3 +56,4 @@ try HolidayBuilder.write(holidays, into: outputFile)
 let lastUpdateFile = sourceDir.appending(path: "LastUpdate.swift")
 
 try rewrite(file: lastUpdateFile, withLastUpdate: Date())
+#endif
