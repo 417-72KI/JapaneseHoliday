@@ -48,7 +48,7 @@ jobs:
       - name: Extract Swift version
         id: swift-version
         run: |
-          echo "swift-version=$(cat .github/matrix.json | jq -r '.swift_version | max')" >> $GITHUB_OUTPUT
+          echo "swift-version=$(cat .github/matrix.yml | yq '.linux_runner.swift_versions | max')" >> $GITHUB_OUTPUT
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: |
@@ -61,7 +61,13 @@ jobs:
             ${{ runner.os }}-swift-
             ${{ runner.os }}-
       - name: Run Crawler
-        run: docker run --rm -v $PWD:/work -w /work -t swift:${{ steps.swift-version.outputs.swift-version }} swift run
+        run: |
+          docker run --rm \
+            -e CRAWLING=1 \
+            -v $PWD:/work \
+            -w /work \
+            -t swift:${{ steps.swift-version.outputs.swift-version }} \
+            swift run
       - name: Verify changes
         run: git status
       - name: Commit changes
